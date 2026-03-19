@@ -1,5 +1,6 @@
-version: '3.8'
+version: "3.8"
 services:
+
   mysql:
     image: mysql:8
     container_name: mysql_container
@@ -7,7 +8,7 @@ services:
       MYSQL_ROOT_PASSWORD: 1234
       MYSQL_DATABASE: devops
     ports:
-      - "3306:3306"
+      - '3306:3306'
     volumes:
       - ./devops.sql:/docker-entrypoint-initdb.d/devops.sql:ro
 
@@ -23,13 +24,13 @@ services:
       - PORT=3000
     depends_on:
       - mysql
-  
+
   nginx:
     image: nginx:latest
-    container_name: nginx
+    container_name: ngnix
     ports:
       - "80:80"
     volumes:
       - ./nginx.conf:/etc/nginx/conf.d/default.conf
     depends_on:
-      - backend_node
+      - backend_node 
